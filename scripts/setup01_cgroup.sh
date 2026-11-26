@@ -1,7 +1,8 @@
-#!/bin/bash
+#!/bin/bash 
+set -e
 
-# Create the Isolation room 
 sudo mkdir -p /sys/fs/cgroup/throttle_group
 
-# Trap the current shell in the Isolated room 
-echo "Cgroup created and now PID ($$)  it is treappe"
+echo $PPID | sudo tee /sys/fs/cgroup/throttle_group/cgroup.procs > /dev/null
+
+echo "A Cgroup is created and PID ($PPID) is trapped "
